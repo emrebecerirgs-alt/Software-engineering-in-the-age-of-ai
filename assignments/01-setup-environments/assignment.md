@@ -102,10 +102,12 @@ gh auth login
 
 Follow the prompts and make sure `gh auth status` confirms you are logged in.
 
-### Clone the course repo
+### Fork and clone the course repo
+
+Fork the repository to your GitHub account and clone your fork (since you do not have direct push access to the course repo):
 
 ```bash
-git clone https://github.com/scottyUX/AI-Augmented-Software-Engineering.git
+gh repo fork scottyUX/AI-Augmented-Software-Engineering --clone
 cd AI-Augmented-Software-Engineering
 ```
 
@@ -143,11 +145,12 @@ git commit -m "Clarify assignment requirements for better student understanding
 - Fixed typo in code snippet"
 ```
 
-Push your branch and open a PR:
+Push your branch to your personal fork (`origin`) and open a PR against the original course repo:
 
 ```bash
 git push -u origin improve-assignment-clarity
 gh pr create \
+  --repo scottyUX/AI-Augmented-Software-Engineering \
   --title "Improve clarity in Assignment 2" \
   --body "Explains what I improved and why it helps future students."
 ```
